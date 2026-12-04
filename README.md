@@ -3,7 +3,7 @@
 # Overview
 What is contained in this repository?
 
-This repository is Team Rollback Netcode's Repository for our Senior Project. It is a 311 Text Line for the City of Sacramento designed to help users with longer responses times due to needing to call back with the information requested.
+This repository is Team Rollback Netcode's Repository for our Senior Project. It is a 311 Text Line for the City of Sacramento designed to help users with longer response times due to needing to call back with the information requested.
 
 
 # Project Breakdown
@@ -37,7 +37,7 @@ By using the City's internal ElasticSearch we are able to grab the relevant info
 
 
 **Prototypes & Mockups**
-Here is our mockup / prototype documents from Figma.
+Here are our mockup / prototype documents from Figma.
 
 <img width="1094" height="581" alt="image" src="https://github.com/user-attachments/assets/7e2d2c67-c6c4-42e2-802a-3af084672ca3" />
 <img width="1309" height="614" alt="image" src="https://github.com/user-attachments/assets/6951642b-6ddc-422b-94c0-3cf1f609404c" />
@@ -65,10 +65,31 @@ This will be a series of agents that integrate into city services to allow for r
  This will be integrated into our Q&A Agent replacing our Lookup agent allowing for more reliable and up to date information. 
 
 
-
 ## Testing
+### - Frontend Testing
 
-To Be Completed
+The Python scripts in the `selenium_tests` folder can be used to run automated functional tests for the admin dashboard.
+Before running a Selenium test, configure the Selenium test credentials by creating the `admin_credentials.json` file in the `selenium_tests` directory and pasting the following lines into the file. Replace the values of `USERNAME` and `PASSWORD` with valid credentials that Selenium can use to log into the admin dashboard.
+
+`{
+    "USERNAME": "valid_admin_username",
+    "PASSWORD": "valid_admin_password"
+}`
+
+To execute an individual Selenium test, run this command from the `selenium_tests` folder: `pytest name_of_test -v`
+
+To execute the entire Selenium test suite, run this command from the `selenium_tests` folder: `pytest -v`
+
+Some of the Selenium test scripts are configured to test the admin dashboard when it is running locally at localhost:4200, while other scripts test the deployed dashboard. It may be necessary to modify scripts to ensure that Selenium searches for the dashboard using the correct URL.
+
+### - Backend Testing
+
+Python unit tests can be found in the `tests` folder.
+To run a unit test, run the following command from the project root:
+
+`python -m pytest tests/filename_of_test -v`
+
+Python evaluation scripts are used to determine whether ADK agents respond correctly to user messages. Evaluation scripts can be found in the `evaluation` folder, and the results from previous evaluations can be found in the `evaluation_results` folder.
 
 ## Deployment
 
