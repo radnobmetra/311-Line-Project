@@ -33,7 +33,7 @@ This agent handles lookup from a .txt document. This agent acts as our temporary
 The City of Sacramento holds a public ArcGIS endpoint that allows people to see noted requests. This is linked into our system so you can see the status of a ticket via a simple text.
 
 ### Elastic Search
-By using the City's internal ElasticSearch we are able to grab the relevant information to a residents query and respond accurately minimizing halluciations.
+By using the City's internal ElasticSearch we are able to grab the relevant information to a residents query and respond accurately minimizing hallucinations.
 
 
 **Prototypes & Mockups**
@@ -52,12 +52,12 @@ Here is our ERD for storing users sessions. We will be storing the session, time
 
 
 ## Planned Features / Key Milestones
-   ### - Admin Dashboard  
+   ### Admin Dashboard  
     
 This will be a built in reporting site that allows for generating of graphs based on preset information. By having this it allows for easier access to configure specific settings as well as what types of requests are occuring, usage rates and session outcomes. This will be developed using AngularJS and link into our session database.
 
 
-   ### - SalesForce Integrated Agents 
+   ### SalesForce Integrated Agents 
 
 This will be a series of agents that integrate into city services to allow for reporting on specific common issues that residents might have. Currently planned ones are the Pothole Reporting Agent and the Parking Meter Agent. Each of these will take images as inputs as well as additional information and create a ticket for the 311 to handle. 
 
@@ -66,7 +66,7 @@ This will be a series of agents that integrate into city services to allow for r
 
 
 ## Testing
-### - Frontend Testing
+### Frontend Testing
 
 The Python scripts in the `selenium_tests` folder can be used to run automated functional tests for the admin dashboard.
 Before running a Selenium test, configure the Selenium test credentials by creating the `admin_credentials.json` file in the `selenium_tests` directory and pasting the following lines into the file. Replace the values of `USERNAME` and `PASSWORD` with valid credentials that Selenium can use to log into the admin dashboard.
@@ -172,12 +172,60 @@ the following into the image:
   `tickets.json`
 
 
-## Developer Instructions /
+## Developer Instructions
 
-To Be Completed
+### Setting up the development environment
+Follow this guide to install Google Cloud CLI:
 
-    Installation Guide:
-https://docs.cloud.google.com/agent-builder/agent-engine/quickstart-adk
-Before running this command: 'gcloud auth application-default login', you will most likely have to install Google Cloud CLI. Follow this guide to install it:
 https://docs.cloud.google.com/sdk/docs/install-sdk#windows
+
+After installing Google Cloud CLI, run the following command in Google Cloud CLI. 
+`gcloud auth application-default login`
+
+Before running the application, add the secret files `sa-key.json` and `.env` as described in the Deployment: Prerequisites section.
+In addition, create a file, `runtime_id.txt`, that contains the runtime ID of the deployed Agent Engine application.
+
+Next, create a Python virtual environment in the project root with the following command:
+
+`python -m venv .venv`
+
+Activate the virtual environment by running:
+
+`.\venv\Scripts\Activate.ps1 `
+
+Install the dependencies using the requirements file in the project root:
+
+`pip install -r requirements.txt`
+
+Install the admin dashboard backend dependencies with the following commands:
+
+`cd backend`
+`pip install -r requirements.txt`
+
+Install the admin dashboard frontend dependencies with the following commands:
+
+`cd frontend`
+
+`npm install --legacy-peer-deps`
+
 After installing all the necessary dependencies, you're good to go. 
+
+### Running the application locally
+To run the backend of the admin dashboard locally, open a terminal in VS Code and run the following commands. 
+
+`cd backend`
+
+`flask --app app run --debug`
+
+To run the frontend of the admin dashboard locally, open another terminal in VS Code and run the following commands.
+
+`cd frontend`
+
+`ng serve --proxy-config proxy.conf.json`
+
+When both the frontend and backend are running, visit localhost:4200 in a web browser to view the dashboard.
+
+The Google ADK Web debug application can be used to locally test the agents. To run ADK Web, open a terminal in VS Code and run the following command in the project root.
+ 
+ `adk web`
+
