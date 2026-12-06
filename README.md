@@ -1,10 +1,14 @@
 # 311-Line-Project / Team Rollback Netcode CSC-190/191 Senior Project
 
+<img width="300" height="300" alt="rollback_logo" src="https://github.com/user-attachments/assets/9438d33b-9ba9-4cdf-8d3d-f302bf3b4c10" />
+
+
 # Overview
-What is contained in this repository?
+### What is contained in this repository?
+The 311 Line Project is an AI-powered text line for the City of Sacramento's 311 Service Center. The application is designed to reduce response times for the 311 Service Line by helping residents quickly and easily access information about municipal services. This repository contains the source code for the application and its administrator portal.
 
-This repository is Team Rollback Netcode's Repository for our Senior Project. It is a 311 Text Line for the City of Sacramento designed to help users with longer response times due to needing to call back with the information requested.
-
+### Team Rollback Net Code
+This project was developed by Team Rollback Net Code. We are a team of computer science students at Sacramento State who developed this application for our senior project. 
 
 # Project Breakdown
 Our project focuses on shortening response time for users when they ask the City of Sacramento's 311 Department questions. Often when callers have a question, they have to deal with long wait times for reasons like staff shortages and the information not being immediately available. By utilizing Gemini with Twilio residents can text the SMS line and get information about a ticket as well as general questions and answers. 
@@ -20,10 +24,13 @@ This agent acts as the main orchestrator and coordinates whether or not a reques
 This agent finds the reference ticket number in the user's message. If there are multiple valid tickets inside the message then it will ask which one you want. It then uses a lookup tool to get information from the City's ArcGIS Database that is publicly available information.
 
 ### Q&A Agent 
-This agent answers questions and can handle most requests. It will link into a RAG pipeline based on ElasticSearch. This allows it to have accurate and valid information. Currently it links into the __Information Lookup Agent__. Once we have integrated the City's ElasticSearch tool it will link to that to provide fast, accurate and up to date results for residents. This agent also utilizes feedback loops so if it's unsure of its answer it will either fix the answer or provide a tag asking if it helps answer the question. 
- 
-### Information Lookup Agent
-This agent handles lookup from a .txt document. This agent acts as our temporary endpoint tester. This will be replaced by ElasticSearch once that is developed and linked into the system. By using this it allows us to simulate getting information from an external source.
+This agent answers general questions about the City of Sacramento. It utilizes a RAG pipeline based on ElasticSearch, which allows it to provide fast, accurate and up-to-date results for residents. The Q&A utilizes multiple sub-agents to draft and review answers and ask for clarification from the user if necessary.
+
+### Municipal Service Reporting Agents
+The municipal service agents include the Pothole Reporting Agent, Streetlight Reporting Agent, and Parking Meter Agent. When a user reports a broken streetlight, broken parking meter, or pothole to the application, the relevant reporting agent asks the user to provide additional information, verifies that the issue is within the City's jurisdiction, and drafts a report detailing the issue.  
+
+### Admin Dashboard
+The Admin Dashboard allows administrators to view and export session and user data, generate graphs, and test the agent application from a web interface. The dashboard was developed using Angular.
 
 
 
@@ -33,10 +40,27 @@ This agent handles lookup from a .txt document. This agent acts as our temporary
 The City of Sacramento holds a public ArcGIS endpoint that allows people to see noted requests. This is linked into our system so you can see the status of a ticket via a simple text.
 
 ### Elastic Search
-By using the City's internal ElasticSearch we are able to grab the relevant information to a residents query and respond accurately minimizing hallucinations.
+By querying the City's internal Elasticsearch database, the Q&A agent finds information that is relevant a resident's query and responds accurately. Elasticsearch integration minimizes hallucinations and ensures that answers are relevant and specific.
+
+### Firebase 
+Firebase is used to authenticate Admin Dashboard users.
 
 
-**Prototypes & Mockups**
+## Application Screenshots
+
+<img width="548" height="218" alt="agent_general_question" src="https://github.com/user-attachments/assets/4facb3cb-5785-45e0-8fe9-ba3ae40666e2" />
+
+The agent's response to a question about municipal services.
+
+<img width="727" height="220" alt="agent_ticket" src="https://github.com/user-attachments/assets/e92ac860-b1ff-4a76-8c8b-3cfd5d85bb1a" />
+
+The agent's response to a question about a 311 ticket's status. The agent uses ArcGIS to retrieve publicly available information about service tickets.
+
+<img width="781" height="410" alt="parking_meter_report" src="https://github.com/user-attachments/assets/288f0921-0964-4090-9d27-56debb94d83b" />
+
+Users can report issues such as broken parking meters. 
+
+### Prototypes & Mockups
 Here are our mockup / prototype documents from Figma.
 
 <img width="1094" height="581" alt="image" src="https://github.com/user-attachments/assets/7e2d2c67-c6c4-42e2-802a-3af084672ca3" />
@@ -44,25 +68,12 @@ Here are our mockup / prototype documents from Figma.
 <img width="1062" height="643" alt="image" src="https://github.com/user-attachments/assets/c7a33455-5ff7-4d26-bdbc-ddead3a7eb30" />
 
 
-**ERD Diagram**
+### ERD Diagram
 
 Here is our ERD for storing users sessions. We will be storing the session, time start, time end, outcome of the session (i.e are the agent helping people out or getting stuck or having some sort of error). 
 
 <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/a90bcaf5-ed06-413c-8237-55d5f770abcf" />
 
-
-## Planned Features / Key Milestones
-   ### Admin Dashboard  
-    
-This will be a built in reporting site that allows for generating of graphs based on preset information. By having this it allows for easier access to configure specific settings as well as what types of requests are occuring, usage rates and session outcomes. This will be developed using AngularJS and link into our session database.
-
-
-   ### SalesForce Integrated Agents 
-
-This will be a series of agents that integrate into city services to allow for reporting on specific common issues that residents might have. Currently planned ones are the Pothole Reporting Agent and the Parking Meter Agent. Each of these will take images as inputs as well as additional information and create a ticket for the 311 to handle. 
-
- ### Elastic Search Integration
- This will be integrated into our Q&A Agent replacing our Lookup agent allowing for more reliable and up to date information. 
 
 
 ## Testing
