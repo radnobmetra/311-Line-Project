@@ -1,8 +1,12 @@
 # 311-Line-Project / Team Rollback Netcode CSC-190/191 Senior Project
 
+<p align = "center">
+<img width="452" height="175" alt="City of Sacramento logo" src="https://github.com/user-attachments/assets/46e78be7-c650-4997-b7c1-e8561b6b29dd" />
+</p>
 <p align="center">
 <img width="300" height="300" alt="rollback_logo" src="https://github.com/user-attachments/assets/9438d33b-9ba9-4cdf-8d3d-f302bf3b4c10" />
 </p>
+
 # Overview
 
 ### What is contained in this repository?
