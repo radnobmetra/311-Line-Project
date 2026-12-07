@@ -1,7 +1,8 @@
 # 311-Line-Project / Team Rollback Netcode CSC-190/191 Senior Project
 
+<p align="center">
 <img width="300" height="300" alt="rollback_logo" src="https://github.com/user-attachments/assets/9438d33b-9ba9-4cdf-8d3d-f302bf3b4c10" />
-
+</p>
 # Overview
 
 ### What is contained in this repository?
