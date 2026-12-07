@@ -65,15 +65,15 @@ Firebase is used to authenticate Admin Dashboard users.
 
 ## Application Screenshots
 
-<img width="548" height="218" alt="agent_general_question" src="https://github.com/user-attachments/assets/4facb3cb-5785-45e0-8fe9-ba3ae40666e2" />
+<img width="700" height=auto alt="agent_general_question" src="https://github.com/user-attachments/assets/4facb3cb-5785-45e0-8fe9-ba3ae40666e2" />
 
 The agent's response to a question about municipal services.
 
-<img width="727" height="220" alt="agent_ticket" src="https://github.com/user-attachments/assets/e92ac860-b1ff-4a76-8c8b-3cfd5d85bb1a" />
+<img width="700" height=auto alt="agent_ticket" src="https://github.com/user-attachments/assets/e92ac860-b1ff-4a76-8c8b-3cfd5d85bb1a" />
 
 The agent's response to a question about a 311 ticket's status. The agent uses ArcGIS to retrieve publicly available information about service tickets.
 
-<img width="781" height="410" alt="parking_meter_report" src="https://github.com/user-attachments/assets/288f0921-0964-4090-9d27-56debb94d83b" />
+<img width="700" height=auto alt="parking_meter_report" src="https://github.com/user-attachments/assets/288f0921-0964-4090-9d27-56debb94d83b" />
 
 Users can report issues such as broken parking meters.
 
@@ -120,6 +120,7 @@ Python evaluation scripts are used to determine whether ADK agents respond corre
 
 # Deployment
 
+## Composing a Docker Image
 The agent runtime — the Google ADK multi-agent system plus the Flask + Twilio SMS webhook —
 is deployed as a Docker image built from the included [`Dockerfile`](Dockerfile) and run with
 Docker Compose. The image bundles every runtime dependency (agent stack, webhook,
@@ -198,9 +199,63 @@ the following into the image:
 - **Agent tools & data** – `my_agent/subagents/tools/`, `data.txt`, `emergency_cases.json`,
   `tickets.json`
 
+## Deploying the Agents to Agent Engine
+Follow these steps to deploy the agents to Google Agent Engine. 
+1. Create a Google Cloud project that has the Vertex AI API enabled.
+2. Follow the instructions in the Developer Instructions section to install the required tools, clone the repository, create a Python virtual environment, configure the environment variables with `.env` and `sa-key.json`, and configure Google Cloud authentication.
+3.  From the project root, activate the virtual environment. Then, install the deployment dependencies using:
+	`pip install -r deployment/requirements.txt`
+4. Confirm that the following files exist in the deployment folder: `my_agent folder`, `runtime_app.py`, `requirements.txt`
+5. If changes were made to the my_agent folder in the project root, copy the updated files into the deployment directory by running this command from the project root:
+
+`Copy-Item -Path ".\my_agent" -Destination ".\deployment" -Recurse -Force`
+
+6. Deploy the project by running the following command from the project root: `python deploy_311.py`. The script validates the deployment files and credentials before uploading the application to Google Agent Engine. The deployment process depends on whether `runtime_id.txt` exists in the project root. If the file exists, the script updates the existing Agent Runtime application using the runtime ID in `runtime_id.txt`. If the file doesn’t exist, the script creates a new Agent Engine application. For updates to the current application, the existing runtime_id needs to be placed in the `runtime_id.txt` file.
+7. After deployment, confirm that the terminal displays ‘DEPLOYMENT SUCCESS’. The script displays the deployed runtime ID and saves it to the runtime ID text file. If a new Agent Engine application was created, update any components that reference the older runtime ID. Open the dashboard’s Agent Chat page to confirm that the agents respond correctly. Or, message the agents from the command line with the `remote_chat.py` script by running the following command from the project root: `python remote_chat.py`
+
+## Deploying the Admin Dashboard to Google Cloud Run
+The admin dashboard is deployed on Google Cloud Run, with the Angular frontend and Flask backend packaged together in a single Docker container. Inside the container, Gunicorn runs the Flask application, which serves the Angular files and handles backend requests. All features of the admin dashboard require the AI agents to be deployed to Agent Runtime. 
+
+Use the following steps to deploy the dashboard to Cloud Run.
+
+1. Create a Google Cloud project. Sign into the Google Cloud CLI using the command: `gcloud auth login`. When prompted, select the Google account that has access to the Google Cloud project.
+2. Configure the deployment settings. Run the following commands, replacing the placeholders in angle brackets with the correct values:
+
+`$ProjectId = "<project id>"
+$Region = "<region>"
+$ServiceName = "<service name>"
+gcloud config set project $ProjectId`
+
+3. Enable the required services. Run this command:
+
+`gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com`
+
+4. Create the dashboard’s runtime service account. This identity lets the running Flask backend access Google Cloud resources:
+
+`gcloud iam service-accounts create dashboard-runtime --display-name="Dashboard runtime"`
+
+`$RuntimeAccount = "dashboard-runtime@$ProjectId.iam.gserviceaccount.com"`
+
+5. Prepare the dashboard’s build directory. Run the following commands to copy the frontend and backend directories into the dashboard_deployment folder. 
+
+`Copy-Item -Path ".\backend" -Destination ".\dashboard_deployment" -Recurse -Force`
+
+`Copy-Item -Path ".\frontend" -Destination ".\dashboard_deployment" -Recurse -Force`
+
+6. Confirm the following items exist in the deployment folder:
+`frontend` directory; `backend` directory; Dockerfile; `.gcloudignore`; `.dockerignore`
+
+8. Build and deploy the dashboard. Run the following command from the project root:
+
+`gcloud run deploy "<service name>" --source=".\dashboard_deployment" --region="<region>"`
+
+Cloud Run uses the directory’s Dockerfile and builds the containers through Cloud Build.
+
+8. Verify the release by visiting the dashboard URL and confirming that all pages work as expected.
+
 # Developer Instructions
 
-### Setting up the development environment
+## Setting up the development environment
 
 Follow this guide to install Google Cloud CLI:
 
@@ -237,8 +292,9 @@ Install the admin dashboard frontend dependencies with the following commands:
 
 After installing all the necessary dependencies, you're good to go.
 
-### Running the application locally
+## Running the application locally
 
+### Running the Admin Dashboard
 To run the backend of the admin dashboard locally, open a terminal in VS Code and run the following commands.
 
 `cd backend`
@@ -253,9 +309,29 @@ To run the frontend of the admin dashboard locally, open another terminal in VS 
 
 When both the frontend and backend are running, visit localhost:4200 in a web browser to view the dashboard.
 
-The Google ADK Web debug application can be used to locally test the agents. To run ADK Web, open a terminal in VS Code and run the following command in the project root.
+### Running Google ADK
+The Google ADK Web debug application can be used to locally test the agents. To run ADK Web, open a terminal in VS Code and run the following command in the project root: 
 
 `adk web`
+
+You can also use the `remote_chat.py` script to interact with the deployed agents from the command line. Note that the remote chat requires the agents to be deployed to Agent Engine. Run the remote chat by running this command from the project root: 
+
+`python remote_chat.py`
+
+### Running Twilio
+
+The use of Twilio was made possible with their [SMS developer quickstart](https://www.twilio.com/docs/messaging/quickstart#receive-and-reply-to-an-inbound-sms-message) guide. Before running the text line, register for a free Twilio trial and install Twilio, Flask, and ngrok. Instructions on how to do so can be found in the quickstart guide. To use the text line using a toll-free (or any active) number, open two terminal windows, with one in the root project directory. Then enter each of these commands into each terminal:
+
+`python reply_sms.py` (in the project directory)
+
+`ngrok http 3000` (anywhere else)
+
+Then, log into the Twilio One console, click on the square icons on the bottom left, and select Legacy Twilio Console.
+On the legacy console, use the sidebar to navigate to Phone Numbers > Manage > Active Numbers, and select the number that messages will be sent to and from with. It should be underlined and highlighted in blue. Then, under Message Configuration, in the same row/section as "A message comes in", paste the ngrok forwarding link with "/reply_sms" appended to the end into the URL section.
+
+Return to the Twilio console sidebar and navigate to Messaging > Virtual Phone. Above the virtual phone's user interface, go to the Phone number dropdown menu and select the configured active number. Ensure that both `python reply_sms.py` and `ngrok http 3000` are still running.
+
+Now you may interact with the virtual assistant through the Twilio console's virtual phone, or by texting the Twilio phone number from an SMS messaging app.
 
 # Contributors
 
