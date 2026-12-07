@@ -39,8 +39,11 @@ The Admin Dashboard allows administrators to view and export session and user da
 ### Sacramento 311 ArcGIS
 The City of Sacramento holds a public ArcGIS endpoint that allows people to see noted requests. This is linked into our system so you can see the status of a ticket via a simple text.
 
-### Elastic Search
+### Elasticsearch
 By querying the City's internal Elasticsearch database, the Q&A agent finds information that is relevant a resident's query and responds accurately. Elasticsearch integration minimizes hallucinations and ensures that answers are relevant and specific.
+
+### Twilio
+Twilio is used to send and receive SMS messages.
 
 ### Firebase 
 Firebase is used to authenticate Admin Dashboard users.
@@ -76,7 +79,7 @@ Here is our ERD for storing users sessions. We will be storing the session, time
 
 
 
-## Testing
+# Testing
 ### Frontend Testing
 
 The Python scripts in the `selenium_tests` folder can be used to run automated functional tests for the admin dashboard.
@@ -93,7 +96,7 @@ To execute the entire Selenium test suite, run this command from the `selenium_t
 
 Some of the Selenium test scripts are configured to test the admin dashboard when it is running locally at localhost:4200, while other scripts test the deployed dashboard. It may be necessary to modify scripts to ensure that Selenium searches for the dashboard using the correct URL.
 
-### - Backend Testing
+### Backend Testing
 
 Python unit tests can be found in the `tests` folder.
 To run a unit test, run the following command from the project root:
@@ -102,7 +105,7 @@ To run a unit test, run the following command from the project root:
 
 Python evaluation scripts are used to determine whether ADK agents respond correctly to user messages. Evaluation scripts can be found in the `evaluation` folder, and the results from previous evaluations can be found in the `evaluation_results` folder.
 
-## Deployment
+# Deployment
 
 The agent runtime — the Google ADK multi-agent system plus the Flask + Twilio SMS webhook —
 is deployed as a Docker image built from the included [`Dockerfile`](Dockerfile) and run with
@@ -183,7 +186,7 @@ the following into the image:
   `tickets.json`
 
 
-## Developer Instructions
+# Developer Instructions
 
 ### Setting up the development environment
 Follow this guide to install Google Cloud CLI:
@@ -240,3 +243,38 @@ The Google ADK Web debug application can be used to locally test the agents. To 
  
  `adk web`
 
+# Contributors
+
+**Artem Bondar**
+
+-
+
+**Coel Miller**
+
+- Github:   https://github.com/millercoel
+
+
+**Lordsble Orji**
+
+-
+
+
+**Ahmed Khalaf**
+
+-
+
+**Tobenna Igwe**
+
+-
+
+**Ann Pruett**
+
+-
+
+**Jimson Sou**
+
+-
+
+**Kyra Hodgson**
+
+- Github:   https://github.com/khodgson2
