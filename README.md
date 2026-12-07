@@ -2,52 +2,61 @@
 
 <img width="300" height="300" alt="rollback_logo" src="https://github.com/user-attachments/assets/9438d33b-9ba9-4cdf-8d3d-f302bf3b4c10" />
 
-
 # Overview
+
 ### What is contained in this repository?
+
 The 311 Line Project is an AI-powered text line for the City of Sacramento's 311 Service Center. The application is designed to reduce response times for the 311 Service Line by helping residents quickly and easily access information about municipal services. This repository contains the source code for the application and its administrator portal.
 
 ### Team Rollback Net Code
-This project was developed by Team Rollback Net Code. We are a team of computer science students at Sacramento State who developed this application for our senior project. 
+
+This project was developed by Team Rollback Net Code. We are a team of computer science students at Sacramento State who developed this application for our senior project.
 
 # Project Breakdown
-Our project focuses on shortening response time for users when they ask the City of Sacramento's 311 Department questions. Often when callers have a question, they have to deal with long wait times for reasons like staff shortages and the information not being immediately available. By utilizing Gemini with Twilio residents can text the SMS line and get information about a ticket as well as general questions and answers. 
+
+Our project focuses on shortening response time for users when they ask the City of Sacramento's 311 Department questions. Often when callers have a question, they have to deal with long wait times for reasons like staff shortages and the information not being immediately available. By utilizing Gemini with Twilio residents can text the SMS line and get information about a ticket as well as general questions and answers.
 
 ## AI Agents
+
 Currently there are multiple agents that each handle their own responsibities and link together as follows.
 
-
 ### Overseer / Receptionist Agent
+
 This agent acts as the main orchestrator and coordinates whether or not a request is valid. It also handles greeting the user by using the greeting agent tool. It runs multiple security functions to avoid spam issues such as spamming numbers or other characters.
 
 ### Ticket Lookup Agent
+
 This agent finds the reference ticket number in the user's message. If there are multiple valid tickets inside the message then it will ask which one you want. It then uses a lookup tool to get information from the City's ArcGIS Database that is publicly available information.
 
-### Q&A Agent 
+### Q&A Agent
+
 This agent answers general questions about the City of Sacramento. It utilizes a RAG pipeline based on ElasticSearch, which allows it to provide fast, accurate and up-to-date results for residents. The Q&A utilizes multiple sub-agents to draft and review answers and ask for clarification from the user if necessary.
 
 ### Municipal Service Reporting Agents
-The municipal service agents include the Pothole Reporting Agent, Streetlight Reporting Agent, and Parking Meter Agent. When a user reports a broken streetlight, broken parking meter, or pothole to the application, the relevant reporting agent asks the user to provide additional information, verifies that the issue is within the City's jurisdiction, and drafts a report detailing the issue.  
+
+The municipal service agents include the Pothole Reporting Agent, Streetlight Reporting Agent, and Parking Meter Agent. When a user reports a broken streetlight, broken parking meter, or pothole to the application, the relevant reporting agent asks the user to provide additional information, verifies that the issue is within the City's jurisdiction, and drafts a report detailing the issue.
 
 ### Admin Dashboard
+
 The Admin Dashboard allows administrators to view and export session and user data, generate graphs, and test the agent application from a web interface. The dashboard was developed using Angular.
-
-
 
 ## External APIs:
 
 ### Sacramento 311 ArcGIS
+
 The City of Sacramento holds a public ArcGIS endpoint that allows people to see noted requests. This is linked into our system so you can see the status of a ticket via a simple text.
 
 ### Elasticsearch
+
 By querying the City's internal Elasticsearch database, the Q&A agent finds information that is relevant a resident's query and responds accurately. Elasticsearch integration minimizes hallucinations and ensures that answers are relevant and specific.
 
 ### Twilio
+
 Twilio is used to send and receive SMS messages.
 
-### Firebase 
-Firebase is used to authenticate Admin Dashboard users.
+### Firebase
 
+Firebase is used to authenticate Admin Dashboard users.
 
 ## Application Screenshots
 
@@ -61,25 +70,24 @@ The agent's response to a question about a 311 ticket's status. The agent uses A
 
 <img width="781" height="410" alt="parking_meter_report" src="https://github.com/user-attachments/assets/288f0921-0964-4090-9d27-56debb94d83b" />
 
-Users can report issues such as broken parking meters. 
+Users can report issues such as broken parking meters.
 
 ### Prototypes & Mockups
+
 Here are our mockup / prototype documents from Figma.
 
 <img width="1094" height="581" alt="image" src="https://github.com/user-attachments/assets/7e2d2c67-c6c4-42e2-802a-3af084672ca3" />
 <img width="1309" height="614" alt="image" src="https://github.com/user-attachments/assets/6951642b-6ddc-422b-94c0-3cf1f609404c" />
 <img width="1062" height="643" alt="image" src="https://github.com/user-attachments/assets/c7a33455-5ff7-4d26-bdbc-ddead3a7eb30" />
 
-
 ### ERD Diagram
 
-Here is our ERD for storing users sessions. We will be storing the session, time start, time end, outcome of the session (i.e are the agent helping people out or getting stuck or having some sort of error). 
+Here is our ERD for storing users sessions. We will be storing the session, time start, time end, outcome of the session (i.e are the agent helping people out or getting stuck or having some sort of error).
 
 <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/a90bcaf5-ed06-413c-8237-55d5f770abcf" />
 
-
-
 # Testing
+
 ### Frontend Testing
 
 The Python scripts in the `selenium_tests` folder can be used to run automated functional tests for the admin dashboard.
@@ -185,15 +193,15 @@ the following into the image:
 - **Agent tools & data** – `my_agent/subagents/tools/`, `data.txt`, `emergency_cases.json`,
   `tickets.json`
 
-
 # Developer Instructions
 
 ### Setting up the development environment
+
 Follow this guide to install Google Cloud CLI:
 
 https://docs.cloud.google.com/sdk/docs/install-sdk#windows
 
-After installing Google Cloud CLI, run the following command in Google Cloud CLI. 
+After installing Google Cloud CLI, run the following command in Google Cloud CLI.
 `gcloud auth application-default login`
 
 Before running the application, add the secret files `sa-key.json` and `.env` as described in the Deployment: Prerequisites section.
@@ -222,10 +230,11 @@ Install the admin dashboard frontend dependencies with the following commands:
 
 `npm install --legacy-peer-deps`
 
-After installing all the necessary dependencies, you're good to go. 
+After installing all the necessary dependencies, you're good to go.
 
 ### Running the application locally
-To run the backend of the admin dashboard locally, open a terminal in VS Code and run the following commands. 
+
+To run the backend of the admin dashboard locally, open a terminal in VS Code and run the following commands.
 
 `cd backend`
 
@@ -240,41 +249,39 @@ To run the frontend of the admin dashboard locally, open another terminal in VS 
 When both the frontend and backend are running, visit localhost:4200 in a web browser to view the dashboard.
 
 The Google ADK Web debug application can be used to locally test the agents. To run ADK Web, open a terminal in VS Code and run the following command in the project root.
- 
- `adk web`
+
+`adk web`
 
 # Contributors
 
 **Artem Bondar**
 
--
+- Github: https://github.com/radnobmetra
 
 **Coel Miller**
 
-- Github:   https://github.com/millercoel
-
+- Github: https://github.com/millercoel
 
 **Lordsble Orji**
 
--
-
+- Github: https://github.com/beezynoodlez
 
 **Ahmed Khalaf**
 
--
+- Github: https://github.com/AhmedKhalaf-97
 
 **Tobenna Igwe**
 
--
+- Github: https://github.com/StormyDMG
 
 **Ann Pruett**
 
--
+- Github: https://github.com/gannonier
 
 **Jimson Sou**
 
--
+- Github: https://github.com/soujimson
 
 **Kyra Hodgson**
 
-- Github:   https://github.com/khodgson2
+- Github: https://github.com/khodgson2
